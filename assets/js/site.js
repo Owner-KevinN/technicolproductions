@@ -150,3 +150,15 @@ form.addEventListener('submit', async (event) => {
     submit.disabled = false;
   }
 });
+
+for (const mini of document.querySelectorAll('.experience-logo-loop')) {
+  const startMiniLogo = () => {
+    mini.defaultMuted = true;
+    mini.muted = true;
+    mini.play().catch(() => {});
+  };
+  mini.addEventListener('canplay', startMiniLogo, { once: true });
+  if (document.readyState === 'complete') startMiniLogo();
+  else document.addEventListener('DOMContentLoaded', startMiniLogo, { once: true });
+  startMiniLogo();
+}

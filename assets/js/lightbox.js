@@ -83,7 +83,7 @@ export function openPhotoLightbox(items, startIndex, trigger) {
     caption.textContent = (items.length > 1 ? index + 1 + ' of ' + items.length + ' · ' : '')
       + (item.description || item.caption || item.alt);
     fullSize.href = item.src;
-    const heading = item.shorthandTitle || item.title || 'Portfolio Photo';
+    const heading = item.title || item.shorthandTitle || 'Portfolio Photo';
     document.querySelector('#detail-title').textContent = heading;
     return heading;
   }
