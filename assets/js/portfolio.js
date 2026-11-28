@@ -36,7 +36,7 @@ function musicCollection(isScore) {
 export async function mountPictures(container) {
   const response = await fetch(new URL('../portfolio/portfolio-manifest.json', import.meta.url));
   if (!response.ok) throw new Error('Portfolio manifest request failed');
-  const { sections, pressHighlight } = await response.json();
+  const { sections } = await response.json();
   const categories = element('div', 'archive-sections');
   const results = element('div', 'portfolio-results');
   const resultsTitle = element('h3');
@@ -60,17 +60,6 @@ export async function mountPictures(container) {
 
   const allPhotos = sections.flatMap(({ title, groups }) => groups.flatMap((group) =>
     group.photos.map((photo) => ({ ...photo, searchTitle: title + ' ' + group.title }))));
-  const pressPhotos = allPhotos.filter(photo => photo.is_press_clipping);
-  const highlight = element('section', 'press-highlight');
-  highlight.append(element('h3', '', pressHighlight.title),
-    element('p', '', 'Omaha World-Herald · August 28, 2011'));
-  const pages = element('div', 'press-pages');
-  pressPhotos.forEach((item, index) => {
-    const trigger = button('Read Page ' + item.pressPage);
-    trigger.addEventListener('click', () => openPhotoLightbox(pressPhotos, index, trigger));
-    pages.append(trigger);
-  });
-  highlight.append(pages);
   const selection = new Map();
   let activeGroup;
 
@@ -125,7 +114,7 @@ export async function mountPictures(container) {
     resultsTitle.focus();
   }
 
-  for (const section of sections) {
+  for (const section of sections.filter(section => section.title !== 'Original Compositions')) {
     const category = element('section', 'archive-section');
     const coverFrame = element('div', 'archive-cover');
     if (section.spotifyEmbedUrl) {
@@ -178,5 +167,5 @@ export async function mountPictures(container) {
   });
   back.addEventListener('click', () => selection.get(activeGroup.id).focus());
   container.addEventListener('portfolio-hidden', () => stopVideos(container));
-  container.replaceChildren(highlight, categories, results);
+  container.replaceChildren(categories, results);
 }

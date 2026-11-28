@@ -898,3 +898,29 @@ dialog.media-lightbox[open] {
     grid-template: repeat(3, minmax(0, 1fr)) / minmax(0, 1fr);
   }
 }
+
+/* Homepage annotation updates: usable credential/contact actions and unobscured controls. */
+#home .quick-contact .button,#home .credential-actions .button{min-height:2.75rem;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center;justify-content:center;text-decoration:none}
+#home .credential-strip>li{display:flex;flex-direction:column;align-items:stretch}
+#home .credential-actions{margin-top:auto;padding-top:.65rem;gap:.5rem}
+#home .credential-actions .button{flex:1 1 100%;font-size:.88rem;padding:.55rem .7rem}
+#background-inspect{inset:auto auto calc(5rem + env(safe-area-inset-bottom,0px)) max(.75rem,env(safe-area-inset-left,0px));max-width:calc(100vw - 1.5rem);flex-wrap:wrap}
+@media(max-width:360px){#home .quick-contact{gap:.5rem}#home .quick-contact .button{flex:1 1 100%}#background-inspect{gap:.2rem;font-size:.75rem}#background-inspect span{padding-inline:.4rem .2rem}#background-inspect button{padding-inline:.5rem}}
+
+/* Pending annotation batch 2: rectangular TechNicol logo, without video decoding. */
+.hero-brand-caption{display:block;flex:0 1 14rem;max-width:100%;line-height:0}.hero-brand-caption img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain}.company-logo.logo-rectangular{background:#000;padding:.35rem .5rem}.company-logo.logo-rectangular img{display:block;max-width:100%;width:100%;height:auto;max-height:100%;object-fit:contain;filter:none;mix-blend-mode:normal;transform:none}
+
+/* Final annotation pass: visible link targets, header lockup and always-visible portfolio. */
+a.link-box,.button.text-button{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;max-width:100%;padding:.5rem .75rem;border:1px solid var(--line);border-radius:.35rem;background:var(--panel);color:var(--text);font-weight:650;line-height:1.35;text-align:center;text-decoration:none;overflow-wrap:anywhere;vertical-align:middle}
+a.link-box:hover,.button.text-button:hover{background:#304550;border-color:var(--accent);text-decoration:none}
+a.link-box:focus-visible{outline:3px solid #ffd89c;outline-offset:3px}
+a.brand{border:1px solid var(--line);border-radius:.4rem;padding:.35rem;flex-shrink:0}
+.brand-logo-video{width:52px;height:52px;flex:none;object-fit:contain;border:1px solid var(--line);border-radius:.35rem;background:#000;filter:none;mix-blend-mode:normal;transform:none}
+#primary-nav{gap:.45rem}#primary-nav a.link-box{padding:.5rem .55rem;font-size:.84rem}
+.site-header{position:relative;z-index:20}#primary-nav.is-open{z-index:21}
+#primary-nav .nav-experience{flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:0}.nav-line{display:block;white-space:nowrap}
+.portfolio-pictures>h3,.portfolio-videos>h3{margin-bottom:1rem}.portfolio-videos{margin-top:2.5rem}
+.album-embed-card iframe{display:block;width:100%;height:960px;max-width:100%;border:0;border-radius:12px}
+.about-history-photo>a{display:block;border:1px solid var(--line);border-radius:.35rem;overflow:hidden}
+@media(max-width:1200px){.menu-toggle{display:inline-flex!important}#primary-nav{display:none}#primary-nav.is-open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:1rem;background:var(--background);border-bottom:1px solid var(--line)}.header-row{position:relative}#primary-nav a{width:100%;min-height:44px}#primary-nav .nav-experience{align-items:center;text-align:center}}
+@media(max-width:600px){.brand-logo-video{width:48px;height:48px}.brand small{font-size:.7rem}.album-embed-card iframe{height:960px}}

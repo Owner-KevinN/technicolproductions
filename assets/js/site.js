@@ -162,3 +162,9 @@ for (const mini of document.querySelectorAll('.experience-logo-loop')) {
   else document.addEventListener('DOMContentLoaded', startMiniLogo, { once: true });
   startMiniLogo();
 }
+
+// Box newly rendered links as well as the initial HTML links.
+function boxSiteLink(link){if(!(link instanceof HTMLAnchorElement)||!link.hasAttribute('href'))return;if(!link.matches('.button,.brand,.company-logo,.imdb-badge,[data-archive-photo]'))link.classList.add('link-box');if(/^https?:$/.test(link.protocol)&&link.origin!==location.origin){link.target='_blank';link.rel='noopener noreferrer';}}
+document.querySelectorAll('a[href]').forEach(boxSiteLink);
+if(document.body){const linkObserver=new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)if(node instanceof Element){if(node.matches('a[href]'))boxSiteLink(node);node.querySelectorAll('a[href]').forEach(boxSiteLink);}});linkObserver.observe(document.body,{childList:true,subtree:true});}
+for(const mark of document.querySelectorAll('.brand-logo-video')){mark.defaultMuted=true;mark.muted=true;mark.play().catch(()=>{});}

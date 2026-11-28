@@ -8022,37 +8022,6 @@
       ]
     },
     {
-      "title": "Original Compositions",
-      "cover": null,
-      "groups": [
-        {
-          "id": "07a",
-          "title": "Industry Background",
-          "photos": [],
-          "preview": null
-        },
-        {
-          "id": "07b",
-          "title": "PBS Docs & Tracks",
-          "photos": [],
-          "preview": null
-        },
-        {
-          "id": "07c",
-          "title": "Process & Gear",
-          "photos": [],
-          "preview": null
-        },
-        {
-          "id": "07d",
-          "title": "Career Influence",
-          "photos": [],
-          "preview": null
-        }
-      ],
-      "spotifyEmbedUrl": "https://open.spotify.com/embed/album/0U9zmQqauy6YKneSLmchoF?utm_source=generator&theme=0&si=4ef80ba0044e4e55"
-    },
-    {
       "title": "About Me",
       "cover": "assets/portfolio/about-me/eagles-don-henleys-guitar-one-b-minor-chord-501.jpg",
       "groups": [
@@ -8628,11 +8597,5 @@
       ]
     }
   },
-  "photoCount": 415,
-  "pressHighlight": {
-    "collection": "omaha-world-herald",
-    "title": "Press & Media Features",
-    "publication": "Omaha World-Herald",
-    "date": "2011-08-28"
-  }
+  "photoCount": 415
 }
