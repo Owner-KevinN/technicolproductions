@@ -4,10 +4,10 @@
       "id": "one-sheet",
       "title": "Stagehand & Multi-Department Deck Assist One-Sheet",
       "downloadFilename": "Kevin_Nicol_Stagehand_and_Deck_Technician_OneSheet.pdf",
-      "pdf": "assets/docs/02_Kevin_Nicol_Stagehand_and_Deck_Technician_OneSheet_2026.pdf?v=cc74c88b4270",
+      "pdf": "assets/docs/02_Kevin_Nicol_Stagehand_and_Deck_Technician_OneSheet_2026.pdf?v=db0fc7c38066",
       "pageCount": 1,
-      "sha256": "cc74c88b42707d9556795fcff86ceb614f27cca784f9d6bbbdf30d04bba4c17c",
-      "sizeBytes": 521621,
+      "sha256": "db0fc7c38066161e9c4d6d7ea0aba2ffdfd3d774d2b73aedd57dbf74a62b509d",
+      "sizeBytes": 318561,
       "pages": [
         {
           "src": "assets/docs/previews/one-sheet/page-1.jpg",
@@ -21,10 +21,10 @@
       "id": "condensed-resume",
       "title": "Stagehand & Multi-Department Assist Resume",
       "downloadFilename": "Kevin_Nicol_Stagehand_and_Deck_Assist_Resume_2Page.pdf",
-      "pdf": "assets/docs/03_Kevin_Nicol_Stagecraft_and_AV_Resume_2Page_Condensed_2026.pdf?v=89fc977445bf",
+      "pdf": "assets/docs/03_Kevin_Nicol_Stagecraft_and_AV_Resume_2Page_Condensed_2026.pdf?v=51df5834b708",
       "pageCount": 2,
-      "sha256": "89fc977445bfd072ea9cea88dd6ce8eb3c2ab2e114806ca7e326ef56a2f93758",
-      "sizeBytes": 585112,
+      "sha256": "51df5834b708ff0e38f0decb148f647d3b1067c918324e87981a75efcf7e4163",
+      "sizeBytes": 461408,
       "pages": [
         {
           "src": "assets/docs/previews/condensed-resume/page-1.jpg",
@@ -44,10 +44,10 @@
       "id": "master-resume",
       "title": "Stagehand & Multi-Department Assist Master Resume",
       "downloadFilename": "Kevin_Nicol_Stagehand_and_Deck_Assist_Resume_4Page.pdf",
-      "pdf": "assets/docs/04_Kevin_Nicol_Stagecraft_and_AV_Master_Resume_4Page_2026.pdf?v=9980b59c6715",
+      "pdf": "assets/docs/04_Kevin_Nicol_Stagecraft_and_AV_Master_Resume_4Page_2026.pdf?v=0a3b038e2089",
       "pageCount": 4,
-      "sha256": "9980b59c671576253bad793eea01b8be14f67d1c77353765206c0259e47cedf8",
-      "sizeBytes": 631341,
+      "sha256": "0a3b038e20893f6439849cf34931068e026828cdff6a8a5ee50729cd36650ae4",
+      "sizeBytes": 516601,
       "pages": [
         {
           "src": "assets/docs/previews/master-resume/page-1.jpg",
@@ -70,6 +70,77 @@
         {
           "src": "assets/docs/previews/master-resume/page-4.jpg",
           "page": 4,
+          "width": 1600,
+          "height": 2071
+        }
+      ]
+    },
+    {
+      "id": "hiring-packet",
+      "title": "Stagehand & Deck Assistant Hiring Packet",
+      "downloadFilename": "TechNicol_Productions_LLC_Stagehand_Hiring_Packet_2026.pdf",
+      "pdf": "assets/docs/05_TechNicol_Productions_LLC_Stagehand_Hiring_Packet_2026.pdf?v=f33b0ca5cfc0",
+      "pageCount": 10,
+      "sha256": "f33b0ca5cfc06dddecce9ec1dd8dabf5450ea9f87433c28f823f21736e37b62c",
+      "sizeBytes": 662808,
+      "pages": [
+        {
+          "src": "assets/docs/previews/hiring-packet/page-1.jpg",
+          "page": 1,
+          "width": 1600,
+          "height": 2071
+        },
+        {
+          "src": "assets/docs/previews/hiring-packet/page-2.jpg",
+          "page": 2,
+          "width": 1600,
+          "height": 2071
+        },
+        {
+          "src": "assets/docs/previews/hiring-packet/page-3.jpg",
+          "page": 3,
+          "width": 1600,
+          "height": 2071
+        },
+        {
+          "src": "assets/docs/previews/hiring-packet/page-4.jpg",
+          "page": 4,
+          "width": 1600,
+          "height": 2071
+        },
+        {
+          "src": "assets/docs/previews/hiring-packet/page-5.jpg",
+          "page": 5,
+          "width": 1600,
+          "height": 2071
+        },
+        {
+          "src": "assets/docs/previews/hiring-packet/page-6.jpg",
+          "page": 6,
+          "width": 1600,
+          "height": 2071
+        },
+        {
+          "src": "assets/docs/previews/hiring-packet/page-7.jpg",
+          "page": 7,
+          "width": 1600,
+          "height": 2071
+        },
+        {
+          "src": "assets/docs/previews/hiring-packet/page-8.jpg",
+          "page": 8,
+          "width": 1600,
+          "height": 2071
+        },
+        {
+          "src": "assets/docs/previews/hiring-packet/page-9.jpg",
+          "page": 9,
+          "width": 1600,
+          "height": 2071
+        },
+        {
+          "src": "assets/docs/previews/hiring-packet/page-10.jpg",
+          "page": 10,
           "width": 1600,
           "height": 2071
         }

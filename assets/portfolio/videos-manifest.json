@@ -2,32 +2,32 @@
   "videos": [
     {
       "provider": "local",
-      "src": "assets/videos/03-opportunity-education/op-ed-sister-schools-2009.mp4",
-      "poster": "assets/portfolio/03a/thumbs/opportunity-education-an-interview-set-with-plenty-of-fresh-air-189.webp",
+      "src": "assets/videos/03-opportunity-education/opportunity-education_sister-schools-network-documentary__east-africa-and-omaha_2009.mp4",
+      "poster": "assets/portfolio/03a/thumbs/opportunity-education-foundation-documentary_bill-and-ron-chvala-outdoor-interview-lighting__east-africa_2014-02-01.webp",
       "title": "Opportunity Education — Sister Schools Network (2009)",
       "description": "Documentary coverage of Opportunity Education's global Sister Schools pen-pal and curriculum network connecting 800+ schools across the U.S. and East Africa.",
       "credits": "Bill Chvala (Owner & Director) • Ron Chvala (First Camera & Lighting Director) • Kevin Nicol (Key Grip, Lead Audio Recordist & B-Camera / Third in Command)"
     },
     {
       "provider": "local",
-      "src": "assets/videos/03-opportunity-education/op-ed-hope-2014.mp4",
-      "poster": "assets/portfolio/03b/thumbs/opportunity-education-the-classroom-has-a-film-crew-today-208.webp",
+      "src": "assets/videos/03-opportunity-education/opportunity-education_hope-and-classroom-impact-documentary__omaha-and-east-africa_2014.mp4",
+      "poster": "assets/portfolio/03b/thumbs/opportunity-education-classroom-studio-series_crew-and-students-between-takes-in__omaha-ne_2009-2012.webp",
       "title": "Opportunity Education — Hope & Classroom Impact (2014)",
       "description": "Bridging multi-camera curriculum production in Omaha classrooms with student outcomes across developing regions worldwide.",
       "credits": "Bill Chvala (Owner & Director) • Ron Chvala (First Camera & Lighting Director) • Kevin Nicol (Key Grip, Lead Audio Recordist & B-Camera / Third in Command)"
     },
     {
       "provider": "local",
-      "src": "assets/videos/03-opportunity-education/op-ed-water-tank-story-2009.mp4",
-      "poster": "assets/portfolio/03c/thumbs/opportunity-education-a-video-lesson-in-progress-226.webp",
+      "src": "assets/videos/03-opportunity-education/opportunity-education_rainwater-harvesting-tank-story__rural-tanzania_2009.mp4",
+      "poster": "assets/portfolio/03c/thumbs/opportunity-education-east-africa-expedition_teacher-presenting-video-curriculum-to__tanzania_2011-03-09.webp",
       "title": "Opportunity Education — East Africa Water Tank Story (2009)",
       "description": "On-location expedition film in rural Tanzania documenting clean rainwater harvesting tank installations and solar/DVD classroom setups.",
       "credits": "Bill Chvala (Owner & Director) • Ron Chvala (First Camera & Lighting Director) • Kevin Nicol (Key Grip, Lead Audio Recordist & B-Camera / Third in Command)"
     },
     {
       "provider": "local",
-      "src": "assets/videos/03-opportunity-education/op-ed-uganda-education-2012.mp4",
-      "poster": "assets/portfolio/03d/thumbs/opportunity-education-a-tablet-lesson-with-two-cameras-288.webp",
+      "src": "assets/videos/03-opportunity-education/opportunity-education_uganda-education-and-tablet-programme__uganda_2012.mp4",
+      "poster": "assets/portfolio/03d/thumbs/opportunity-education-tablet-programme_bill-and-ron-chvala-filming-tablet-classroom__uganda_2014-02-05.webp",
       "title": "Opportunity Education — Uganda Education & Tablet Programme (2012)",
       "description": "Field expedition across Uganda documenting teacher seminars, off-grid school deliveries, and the rollout of preloaded instructional technology.",
       "credits": "Bill Chvala (Owner & Director) • Ron Chvala (First Camera & Lighting Director) • Kevin Nicol (Key Grip, Lead Audio Recordist & B-Camera / Third in Command)"
@@ -37,7 +37,18 @@
       "category": "Misc",
       "url": "https://www.youtube.com/watch?v=PRAMCjP3NI8",
       "title": "Nebraska Regional Poison Control Center",
-      "description": "Commercial for the Nebraska Regional Poison Control Center, produced by Chvala & Company Productions."
+      "description": "Commercial for the Nebraska Regional Poison Control Center, produced by Chvala & Company Productions.",
+      "poster": "assets/images/logos/logo-nebraska-poison-center.png",
+      "posterStyle": "logo"
+    },
+    {
+      "provider": "vimeo",
+      "category": "Documentaries",
+      "url": "https://player.vimeo.com/video/213082155?h=5725e21d37",
+      "poster": "assets/images/posters/boys-town-centennial-vimeo-poster.webp",
+      "title": "Boys Town Centennial — Award-Winning Feature Documentary",
+      "description": "Winner of the Best of Show Award at the Aurora Film Festival. Kevin Nicol served as Key Grip, Gaffer, and Location Audio Recordist for Chvala & Company Productions on this feature historical documentary for Boys Town.",
+      "credits": "Bill Chvala (Owner & Director) • Ron Chvala (First Camera & Lighting Director) • Kevin Nicol (Key Grip, Lead Audio Recordist & B-Camera / Third in Command)"
     }
   ]
 }

@@ -200,14 +200,3 @@ export function startCompositions() {
     void load();
   }
 }
-
-export async function openAboutPhoto(trigger) {
-  const [{openPhotoLightbox}, response] = await Promise.all([
-    import('./lightbox.js'), fetch(new URL('../portfolio/portfolio-manifest.json', import.meta.url)),
-  ]);
-  if (!response.ok) throw new Error('Photo details unavailable');
-  const { sections } = await response.json();
-  const photo = sections.flatMap(({groups})=>groups).find(group=>group.id==='eagles-backstage')?.photos[0];
-  if (!photo) throw new Error('Photo details unavailable');
-  openPhotoLightbox([photo],0,trigger);
-}

@@ -1,6 +1,8 @@
 import './dialog.js';
 import './resumes.js';
 import { startMediaTabs } from './media-tabs.js';
+import { findPhotoBySrc } from './portfolio.js';
+import { openPhotoLightbox } from './lightbox.js';
 import { startCompositions } from './compositions.js';
 
 document.documentElement.classList.add('js');
@@ -87,29 +89,75 @@ startMediaTabs();
 startCompositions();
 
 for (const trigger of document.querySelectorAll('[data-archive-photo]')) {
-  trigger.addEventListener('click', async event => {
+  trigger.addEventListener('click', async (event) => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     try {
-      const [{openPhotoLightbox}, response] = await Promise.all([
-        import('./lightbox.js'), fetch(new URL('../portfolio/portfolio-manifest.json', import.meta.url)),
-      ]);
-      if (!response.ok) throw new Error('Photo metadata unavailable');
-      const {sections} = await response.json();
-      const photos = sections.flatMap(s => s.groups.flatMap(g => g.photos));
-      const photo = photos.find(p => new URL(p.src, location.href).href === trigger.href);
+      const photo = await findPhotoBySrc(trigger.href);
       if (!photo) throw new Error('Photo metadata unavailable');
       openPhotoLightbox([photo], 0, trigger);
-    } catch { location.assign(trigger.href); }
+    } catch {
+      location.assign(trigger.href);
+    }
   });
 }
+
 function startSlideshow() {
   import('./background.js')
-    .then(({startBackground}) => startBackground())
+    .then(({ startBackground }) => startBackground())
     .catch(() => { /* The opening photo stays in view if the manifest cannot load. */ });
 }
 if (document.readyState === 'complete') startSlideshow();
-else document.addEventListener('DOMContentLoaded', startSlideshow, {once:true});
+else document.addEventListener('DOMContentLoaded', startSlideshow, { once: true });
+
+// Wire searchable, category-grouped I.A.T.S.E. Local 42 Credits Archive drawer
+const creditsDrawer = document.querySelector('.credits-archive');
+if (creditsDrawer) {
+  const filterTabs = [...creditsDrawer.querySelectorAll('[data-credit-filter]')];
+  const searchInput = creditsDrawer.querySelector('.credits-search');
+  const statusEl = creditsDrawer.querySelector('.credits-status');
+  const groups = [...creditsDrawer.querySelectorAll('[data-credit-group]')];
+  let activeCategory = 'all';
+
+  function filterCredits() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const terms = query.split(/\s+/).filter(Boolean);
+    let shownRows = 0;
+
+    for (const grp of groups) {
+      const cat = grp.dataset.creditGroup;
+      const catMatch = activeCategory === 'all' || cat === activeCategory;
+      const rows = [...grp.querySelectorAll('tbody tr')];
+      let groupShown = 0;
+      for (const row of rows) {
+        const text = row.textContent.toLowerCase();
+        const match = catMatch && terms.every((t) => text.includes(t));
+        row.hidden = !match;
+        if (match) {
+          groupShown++;
+          shownRows++;
+        }
+      }
+      grp.hidden = !catMatch || groupShown === 0;
+    }
+
+    if (statusEl) {
+      statusEl.textContent = `${shownRows} verified credit ${shownRows === 1 ? 'entry' : 'entries'} shown`;
+    }
+  }
+
+  for (const tab of filterTabs) {
+    tab.addEventListener('click', () => {
+      activeCategory = tab.dataset.creditFilter || 'all';
+      for (const candidate of filterTabs) {
+        candidate.setAttribute('aria-pressed', String(candidate === tab));
+      }
+      filterCredits();
+    });
+  }
+  searchInput?.addEventListener('input', filterCredits);
+  filterCredits();
+}
 
 const form = document.querySelector('#dispatch-form');
 const engagement = document.querySelector('#engagement-type');
@@ -151,20 +199,33 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
-for (const mini of document.querySelectorAll('.experience-logo-loop')) {
-  const startMiniLogo = () => {
-    mini.defaultMuted = true;
-    mini.muted = true;
-    mini.play().catch(() => {});
-  };
-  mini.addEventListener('canplay', startMiniLogo, { once: true });
-  if (document.readyState === 'complete') startMiniLogo();
-  else document.addEventListener('DOMContentLoaded', startMiniLogo, { once: true });
-  startMiniLogo();
-}
-
 // Box newly rendered links as well as the initial HTML links.
-function boxSiteLink(link){if(!(link instanceof HTMLAnchorElement)||!link.hasAttribute('href'))return;if(!link.matches('.button,.brand,.company-logo,.imdb-badge,[data-archive-photo]'))link.classList.add('link-box');if(/^https?:$/.test(link.protocol)&&link.origin!==location.origin){link.target='_blank';link.rel='noopener noreferrer';}}
+function boxSiteLink(link) {
+  if (!(link instanceof HTMLAnchorElement) || !link.hasAttribute('href')) return;
+  if (!link.matches('.button, .brand, .company-logo, .imdb-badge, [data-archive-photo]')) {
+    link.classList.add('link-box');
+  }
+  if (/^https?:$/.test(link.protocol) && link.origin !== location.origin) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
+}
 document.querySelectorAll('a[href]').forEach(boxSiteLink);
-if(document.body){const linkObserver=new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)if(node instanceof Element){if(node.matches('a[href]'))boxSiteLink(node);node.querySelectorAll('a[href]').forEach(boxSiteLink);}});linkObserver.observe(document.body,{childList:true,subtree:true});}
-for(const mark of document.querySelectorAll('.brand-logo-video')){mark.defaultMuted=true;mark.muted=true;mark.play().catch(()=>{});}
+if (document.body) {
+  const linkObserver = new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node instanceof Element) {
+          if (node.matches('a[href]')) boxSiteLink(node);
+          node.querySelectorAll('a[href]').forEach(boxSiteLink);
+        }
+      }
+    }
+  });
+  linkObserver.observe(document.body, { childList: true, subtree: true });
+}
+for (const mark of document.querySelectorAll('.brand-logo-video')) {
+  mark.defaultMuted = true;
+  mark.muted = true;
+  mark.play().catch(() => {});
+}

@@ -3,11 +3,11 @@ function embedUrl(provider, source) {
   if (url.protocol !== 'https:' || url.username || url.password) return null;
   const host = url.hostname.replace(/^www\./, '');
   const parts = url.pathname.split('/').filter(Boolean);
-  if (provider === 'youtube' && ['youtube.com','m.youtube.com','youtube-nocookie.com','youtu.be'].includes(host)) {
+  if (provider === 'youtube' && ['youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'youtu.be'].includes(host)) {
     const id = host === 'youtu.be' ? parts[0] : url.searchParams.get('v') || parts[1];
     if (/^[\w-]{11}$/.test(id || '')) return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
   }
-  if (provider === 'vimeo' && ['vimeo.com','player.vimeo.com'].includes(host)) {
+  if (provider === 'vimeo' && ['vimeo.com', 'player.vimeo.com'].includes(host)) {
     const i = parts.findIndex(part => /^\d+$/.test(part));
     if (i < 0) return null;
     const hash = url.searchParams.get('h') || parts[i + 1];
@@ -41,11 +41,13 @@ function externalPlayer(entry) {
   if (!embed) throw new Error('Unsupported video URL');
   const shell = document.createElement('div');
   shell.className = 'external-video';
+  if (entry.posterStyle === 'logo') shell.classList.add('external-video--logo');
   if (entry.poster) {
     const cover = document.createElement('img');
     cover.src = entry.poster;
-    cover.alt = '';
+    cover.alt = entry.title + ' thumbnail';
     cover.loading = 'lazy';
+    cover.decoding = 'async';
     shell.append(cover);
   }
   const play = document.createElement('button');
@@ -57,7 +59,8 @@ function externalPlayer(entry) {
     const player = document.createElement('iframe');
     player.src = embed;
     player.title = entry.title;
-    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
     player.allowFullscreen = true;
     shell.append(player);
     play.hidden = true;
@@ -71,6 +74,21 @@ function externalPlayer(entry) {
   return shell;
 }
 
+function renderVideoTitle(headingNode, titleText) {
+  const sepIndex = titleText.indexOf(' — ');
+  if (sepIndex > 0) {
+    const lead = document.createElement('strong');
+    lead.className = 'credit-highlight';
+    lead.textContent = titleText.slice(0, sepIndex);
+    headingNode.append(lead, document.createTextNode(titleText.slice(sepIndex)));
+  } else {
+    const lead = document.createElement('strong');
+    lead.className = 'credit-highlight';
+    lead.textContent = titleText;
+    headingNode.append(lead);
+  }
+}
+
 export async function mountVideos(container, category = null) {
   const response = await fetch(new URL('../portfolio/videos-manifest.json', import.meta.url));
   if (!response.ok) throw new Error('Video manifest could not load');
@@ -82,10 +100,11 @@ export async function mountVideos(container, category = null) {
     const card = document.createElement('article');
     card.className = 'video-item';
     const title = document.createElement('h3');
-    title.textContent = entry.title;
+    renderVideoTitle(title, entry.title);
     const description = document.createElement('p');
     description.textContent = entry.description;
     const credits = document.createElement('p');
+    credits.className = 'video-credits';
     credits.textContent = entry.credits ?? '';
     const link = document.createElement('a');
     const local = entry.provider === 'local';

@@ -11,6 +11,9 @@ function control(text, classes = 'button secondary') {
 export function openPhotoLightbox(items, startIndex, trigger) {
   let index = startIndex;
   let zoomed = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
+
   const body = document.createElement('div');
   body.className = 'photo-lightbox';
   const viewport = document.createElement('div');
@@ -27,7 +30,7 @@ export function openPhotoLightbox(items, startIndex, trigger) {
   fullSize.className = 'button text-button';
   fullSize.textContent = 'Open Original Image';
   fullSize.target = '_blank';
-  fullSize.rel = 'noopener';
+  fullSize.rel = 'noopener noreferrer';
   if (items.length > 1) actions.append(previous, next);
   actions.append(zoom, fullSize);
   body.append(actions, caption, viewport);
@@ -50,6 +53,37 @@ export function openPhotoLightbox(items, startIndex, trigger) {
     pressTarget.setAttribute('aria-label', 'Newspaper Image: ' + zoom.textContent);
     viewport.scrollLeft = imageX * image.offsetWidth - x;
     viewport.scrollTop = imageY * image.offsetHeight - y;
+  }
+
+  function renderCaption(item) {
+    caption.replaceChildren();
+    if (items.length > 1) {
+      const counter = document.createElement('span');
+      counter.className = 'lightbox-counter';
+      counter.textContent = `${index + 1} of ${items.length} · `;
+      caption.append(counter);
+    }
+    const eventLabel = item.artistEvent || item.credits?.gigProjectOrTour;
+    const dateLabel = item.date || item.credits?.date || item.year;
+    const venueLabel = item.venue || item.credits?.venue || item.location;
+    if (eventLabel) {
+      const highlight = document.createElement('strong');
+      highlight.className = 'credit-highlight';
+      highlight.textContent = eventLabel;
+      caption.append(highlight);
+      const meta = [dateLabel, venueLabel].filter(Boolean).join(' · ');
+      if (meta) {
+        const badge = document.createElement('span');
+        badge.className = 'lightbox-meta';
+        badge.textContent = ` (${meta}) — `;
+        caption.append(badge);
+      } else {
+        caption.append(document.createTextNode(' — '));
+      }
+      caption.append(document.createTextNode(item.alt || item.description || item.caption || ''));
+    } else {
+      caption.append(document.createTextNode(item.description || item.caption || item.alt || ''));
+    }
   }
 
   function updatePhoto() {
@@ -80,8 +114,7 @@ export function openPhotoLightbox(items, startIndex, trigger) {
     }
     viewport.replaceChildren(pressTarget || image);
     viewport.scrollTo(0, 0);
-    caption.textContent = (items.length > 1 ? index + 1 + ' of ' + items.length + ' · ' : '')
-      + (item.description || item.caption || item.alt);
+    renderCaption(item);
     fullSize.href = item.src;
     const heading = item.title || item.shorthandTitle || 'Portfolio Photo';
     document.querySelector('#detail-title').textContent = heading;
@@ -89,12 +122,47 @@ export function openPhotoLightbox(items, startIndex, trigger) {
   }
 
   function step(offset) {
+    if (items.length <= 1) return;
     index = (index + offset + items.length) % items.length;
     updatePhoto();
   }
+
   previous.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
   zoom.addEventListener('click', toggleZoom);
+
+  viewport.addEventListener('touchstart', (e) => {
+    if (zoomed || e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  viewport.addEventListener('touchend', (e) => {
+    if (zoomed || !touchStartX || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    touchStartX = 0;
+    touchStartY = 0;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      step(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  const dialog = document.querySelector('#detail-dialog');
+  function onKeydown(event) {
+    if (items.length <= 1) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      step(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(1);
+    }
+  }
+  if (dialog) {
+    dialog.addEventListener('keydown', onKeydown);
+    dialog.addEventListener('close', () => dialog.removeEventListener('keydown', onKeydown), { once: true });
+  }
+
   const heading = updatePhoto();
   openDetail(heading, body, trigger, 'media-lightbox');
 }

@@ -919,8 +919,186 @@ a.brand{border:1px solid var(--line);border-radius:.4rem;padding:.35rem;flex-shr
 #primary-nav{gap:.45rem}#primary-nav a.link-box{padding:.5rem .55rem;font-size:.84rem}
 .site-header{position:relative;z-index:20}#primary-nav.is-open{z-index:21}
 #primary-nav .nav-experience{flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:0}.nav-line{display:block;white-space:nowrap}
-.portfolio-pictures>h3,.portfolio-videos>h3{margin-bottom:1rem}.portfolio-videos{margin-top:2.5rem}
-.album-embed-card iframe{display:block;width:100%;height:960px;max-width:100%;border:0;border-radius:12px}
+.portfolio-pictures>h3,.portfolio-videos>h3{margin-bottom:1rem}
+.album-embed-card iframe{display:block;width:100%;height:420px;max-width:100%;border:0;border-radius:12px}
 .about-history-photo>a{display:block;border:1px solid var(--line);border-radius:.35rem;overflow:hidden}
 @media(max-width:1200px){.menu-toggle{display:inline-flex!important}#primary-nav{display:none}#primary-nav.is-open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:1rem;background:var(--background);border-bottom:1px solid var(--line)}.header-row{position:relative}#primary-nav a{width:100%;min-height:44px}#primary-nav .nav-experience{align-items:center;text-align:center}}
-@media(max-width:600px){.brand-logo-video{width:48px;height:48px}.brand small{font-size:.7rem}.album-embed-card iframe{height:960px}}
+@media(max-width:600px){.brand-logo-video{width:48px;height:48px}.brand small{font-size:.7rem}.album-embed-card iframe{height:420px}}
+
+/* Stylistic artist & event highlights, external logo posters, upgraded portfolio UI, Local 42 archive & 4-card resume grid */
+.credit-highlight {
+  font-weight: 700;
+  color: #fff6e5;
+  letter-spacing: -0.01em;
+  background: linear-gradient(transparent 74%, rgba(83, 216, 224, 0.24) 74%);
+  padding-inline: 0.08em;
+  border-radius: 2px;
+}
+
+.external-video { border: 1px solid var(--line); border-radius: .3rem; }
+.external-video--logo { background: #ffffff; }
+.external-video--logo img { object-fit: contain; opacity: 1; padding: 1.4rem 2rem; }
+.external-video--logo button { z-index: 1; box-shadow: 0 10px 26px rgba(9, 17, 29, 0.48); }
+.video-credits { font-size: .88rem; }
+
+.portfolio-tabs {
+  background: rgba(15, 25, 38, 0.85);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+.portfolio-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .65rem;
+  margin-bottom: .75rem;
+}
+.portfolio-search-label {
+  flex: 1 1 20rem;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  font-size: .88rem;
+  font-weight: 650;
+  color: var(--text);
+}
+.portfolio-search-label input[type="search"] {
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+.portfolio-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-bottom: 1rem;
+}
+.filter-pill[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.archive-count {
+  padding: .15rem .85rem 0;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.results-status {
+  margin-bottom: .75rem;
+  font-size: .92rem;
+}
+.gallery-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: .85rem;
+}
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: .45rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: rgba(14, 23, 36, 0.85);
+}
+.photo-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  padding-inline: .15rem .15rem;
+}
+.photo-card-event {
+  font-size: .86rem;
+  line-height: 1.3;
+  display: inline;
+  align-self: flex-start;
+}
+.photo-card-sub {
+  font-size: .77rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.lightbox-counter, .lightbox-meta { color: var(--muted); }
+
+/* Searchable & category-grouped I.A.T.S.E. Local 42 Verified Credits Archive drawer */
+.credits-archive {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: rgba(11, 19, 30, 0.78);
+  padding: .65rem .85rem;
+}
+.credits-archive summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+  list-style-position: inside;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.credits-archive[open] summary { margin-bottom: .75rem; border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
+.credits-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  align-items: center;
+  margin-bottom: .75rem;
+}
+.credits-tabs { display: flex; flex-wrap: wrap; gap: .35rem; }
+.credits-tabs button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.credits-search {
+  flex: 1 1 16rem;
+  min-height: 2.5rem;
+  padding: .4rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+}
+.credits-status { font-size: .85rem; margin-bottom: .6rem; }
+.credits-group + .credits-group { margin-top: 1rem; }
+.credits-group h5 { margin: 0 0 .4rem; color: #ffd89c; font-size: .98rem; }
+.credits-table-wrap {
+  overflow-x: auto;
+  max-height: 24rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+.credits-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .84rem;
+  text-align: left;
+}
+.credits-table thead th {
+  position: sticky;
+  top: 0;
+  background: #0e1724;
+  color: var(--text);
+  padding: .5rem .6rem;
+  border-bottom: 1px solid var(--line);
+  z-index: 1;
+}
+.credits-table td {
+  padding: .42rem .6rem;
+  border-bottom: 1px solid rgba(59, 82, 99, 0.45);
+  color: var(--muted);
+  vertical-align: top;
+}
+.credits-table tbody tr:nth-child(even) { background: rgba(23, 42, 56, 0.35); }
+
+@media (min-width: 720px) {
+  .resume-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

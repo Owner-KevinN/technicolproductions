@@ -1,6 +1,50 @@
 import { openPhotoLightbox } from './lightbox.js';
 import { mountVideos, stopVideos } from './videos.js';
 
+let indexPromise;
+const sectionCache = new Map();
+
+export function loadPortfolioIndex() {
+  indexPromise ??= fetch(new URL('../portfolio/portfolio-index.json', import.meta.url))
+    .then((response) => {
+      if (!response.ok) throw new Error('Portfolio index request failed');
+      return response.json();
+    })
+    .catch((err) => {
+      indexPromise = undefined;
+      throw err;
+    });
+  return indexPromise;
+}
+
+export function loadPortfolioSection(sectionUrl) {
+  if (!sectionCache.has(sectionUrl)) {
+    const req = fetch(new URL('../../' + sectionUrl, import.meta.url))
+      .then((response) => {
+        if (!response.ok) throw new Error('Section request failed');
+        return response.json();
+      })
+      .catch((err) => {
+        sectionCache.delete(sectionUrl);
+        throw err;
+      });
+    sectionCache.set(sectionUrl, req);
+  }
+  return sectionCache.get(sectionUrl);
+}
+
+export async function findPhotoBySrc(href) {
+  const index = await loadPortfolioIndex();
+  const targetHref = new URL(href, location.href).href;
+  const hit = index.searchIndex.find((item) => new URL(item.src, location.href).href === targetHref);
+  if (!hit) return null;
+  const secMeta = index.sections.find((s) => s.slug === hit.s);
+  if (!secMeta) return hit;
+  const secData = await loadPortfolioSection(secMeta.sectionUrl);
+  const group = secData.groups.find((g) => g.id === hit.g);
+  return group?.photos?.[hit.i] || hit;
+}
+
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -17,7 +61,7 @@ function button(label, className = 'button secondary') {
 function picture({ src, alt, width, height }, lazy = false) {
   const img = element('img');
   img.src = src;
-  img.alt = alt;
+  img.alt = alt || '';
   if (width && height) {
     img.width = width;
     img.height = height;
@@ -27,145 +71,230 @@ function picture({ src, alt, width, height }, lazy = false) {
   return img;
 }
 
-function musicCollection(isScore) {
-  const link = element('a', 'button secondary', isScore ? 'Open the Documentary Score Player' : 'Open Original Compositions');
-  link.href = isScore ? '#compositions-score' : '#compositions';
-  return link;
-}
-
 export async function mountPictures(container) {
-  const response = await fetch(new URL('../portfolio/portfolio-manifest.json', import.meta.url));
-  if (!response.ok) throw new Error('Portfolio manifest request failed');
-  const { sections } = await response.json();
+  const index = await loadPortfolioIndex();
+  const { sections, searchIndex } = index;
+
+  // Top toolbar: always-accessible global search + filter pills
+  const toolbar = element('div', 'portfolio-toolbar');
+  const searchWrap = element('label', 'portfolio-search-label', 'Search Portfolio Archive');
+  const search = element('input');
+  search.type = 'search';
+  search.placeholder = 'Search by artist, tour, venue, city, or year (e.g. Metallica, TSO, Fiji, 2009)…';
+  searchWrap.append(search);
+  const clear = button('Clear Search', 'button secondary compact');
+  clear.hidden = true;
+  toolbar.append(searchWrap, clear);
+
+  // Category filter pills
+  const filterBar = element('div', 'portfolio-filter-bar');
+  filterBar.setAttribute('role', 'group');
+  filterBar.setAttribute('aria-label', 'Filter portfolio collections by discipline');
+  const filters = [{ key: 'all', label: 'All Collections' }];
+  const seenKeys = new Set();
+  for (const s of sections) {
+    if (!seenKeys.has(s.filterKey)) {
+      seenKeys.add(s.filterKey);
+      filters.push({ key: s.filterKey, label: s.filterLabel });
+    }
+  }
+  let activeFilter = 'all';
+  const filterButtons = new Map();
+
   const categories = element('div', 'archive-sections');
+  const sectionCards = [];
+
+  for (const f of filters) {
+    const pill = button(f.label, 'button secondary compact filter-pill');
+    pill.setAttribute('aria-pressed', String(f.key === 'all'));
+    pill.addEventListener('click', () => {
+      activeFilter = f.key;
+      for (const [k, btn] of filterButtons) btn.setAttribute('aria-pressed', String(k === activeFilter));
+      if (search.value.trim()) {
+        search.value = '';
+        clear.hidden = true;
+        renderSearchOrGroup();
+      }
+      for (const card of sectionCards) {
+        card.node.hidden = activeFilter !== 'all' && card.filterKey !== activeFilter;
+      }
+    });
+    filterButtons.set(f.key, pill);
+    filterBar.append(pill);
+  }
+
   const results = element('div', 'portfolio-results');
+  const resultsHeader = element('div', 'gallery-tools');
   const resultsTitle = element('h3');
   resultsTitle.id = 'collection-title';
   resultsTitle.tabIndex = -1;
-  const resultsStatus = element('p');
+  const back = button('Back to Collections', 'button secondary compact');
+  resultsHeader.append(resultsTitle, back);
+
+  const resultsStatus = element('p', 'results-status');
   resultsStatus.setAttribute('role', 'status');
   const gallery = element('div');
   const extras = element('div');
-  const tools = element('div', 'gallery-tools');
-  const label = element('label', '', 'Search the photo archive');
-  const search = element('input');
-  search.type = 'search';
-  label.append(search);
-  const clear = button('Clear Search');
-  const back = button('Back to Collections');
-  tools.append(label, clear, back);
   results.setAttribute('aria-labelledby', resultsTitle.id);
   results.hidden = true;
-  results.append(resultsTitle, tools, resultsStatus, gallery, extras);
+  results.append(resultsHeader, resultsStatus, gallery, extras);
 
-  const allPhotos = sections.flatMap(({ title, groups }) => groups.flatMap((group) =>
-    group.photos.map((photo) => ({ ...photo, searchTitle: title + ' ' + group.title }))));
   const selection = new Map();
-  let activeGroup;
+  let activeGroup = null;
+  let activeGroupPhotos = [];
 
-  function renderPhotos() {
-    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const items = terms.length ? allPhotos.filter((item) => {
-      const searchable = [item.title, item.alt, item.description || item.caption, item.searchTitle].join(' ').toLowerCase();
-      return terms.every((term) => searchable.includes(term));
-    }) : activeGroup.photos;
-    resultsStatus.textContent = terms.length
-      ? items.length + (items.length === 1 ? ' matching photo' : ' matching photos')
-      : items.length > 0 ? items.length + ' photos' : '';
-    extras.hidden = terms.length > 0;
+  function renderPhotoGrid(items, isSearchMode = false) {
     gallery.replaceChildren();
-    if (terms.length && items.length === 0) gallery.append(element('p', '', 'No photos match that search.'));
-    if (!items.length) return;
+    resultsStatus.textContent = isSearchMode
+      ? `${items.length} ${items.length === 1 ? 'matching photo' : 'matching photos'}`
+      : items.length > 0 ? `${items.length} photos — Click any photo for full-screen view & arrow-key browsing` : '';
+
+    if (items.length === 0) {
+      gallery.append(element('p', '', 'No photos match that search. Try another artist, venue, city, or year.'));
+      return;
+    }
+
     const list = element('ul', 'gallery-grid');
-    items.forEach((item, index) => {
-      const cell = element('li');
+    items.forEach((item, idx) => {
+      const cell = element('li', 'gallery-card');
       const trigger = button('', 'photo-trigger');
-      const preview = picture({ ...item, src: item.thumb }, true);
+      const preview = picture({ ...item, src: item.thumb || item.src }, true);
       if (item.is_press_clipping) preview.className = 'press-preview';
       trigger.append(preview);
-      trigger.setAttribute('aria-label', 'View Photo: ' + item.title);
-      trigger.addEventListener('click', () => openPhotoLightbox(items, index, trigger));
-      cell.append(trigger);
+      trigger.setAttribute('aria-label', `View Photo: ${item.artistEvent || item.title}`);
+      trigger.addEventListener('click', () => openPhotoLightbox(items, idx, trigger));
+
+      const meta = element('div', 'photo-card-meta');
+      const eventTitle = element('strong', 'credit-highlight photo-card-event', item.artistEvent || item.title);
+      const subLine = element('span', 'photo-card-sub', [item.date, item.venue].filter(Boolean).join(' · '));
+      meta.append(eventTitle, subLine);
+
+      cell.append(trigger, meta);
       list.append(cell);
     });
     gallery.append(list);
   }
 
-  function openCollection(group) {
-    activeGroup = group;
-    for (const [id, control] of selection) control.setAttribute('aria-pressed', String(id === group.id));
-    results.hidden = false;
-    resultsTitle.textContent = group.title;
+  function renderSearchOrGroup() {
+    const raw = search.value.trim();
+    clear.hidden = !raw;
+    const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    if (terms.length) {
+      categories.hidden = true;
+      filterBar.hidden = true;
+      results.hidden = false;
+      resultsTitle.textContent = `Search Results for “${raw}”`;
+      extras.replaceChildren();
+      extras.hidden = true;
+      const matches = searchIndex.filter((item) => terms.every((t) => item.q.includes(t)));
+      renderPhotoGrid(matches, true);
+      return;
+    }
+
+    filterBar.hidden = false;
+    if (activeGroup) {
+      categories.hidden = false;
+      results.hidden = false;
+      extras.hidden = extras.childElementCount === 0;
+      renderPhotoGrid(activeGroupPhotos, false);
+    } else {
+      categories.hidden = false;
+      results.hidden = true;
+    }
+  }
+
+  async function openCollection(secMeta, grpMeta) {
+    activeGroup = grpMeta;
+    for (const [id, ctrl] of selection) ctrl.setAttribute('aria-pressed', String(id === grpMeta.id));
     search.value = '';
+    clear.hidden = true;
+    filterBar.hidden = false;
+    results.hidden = false;
+    resultsTitle.textContent = `${secMeta.title} — ${grpMeta.title}`;
+    resultsStatus.textContent = 'Loading collection…';
+    gallery.replaceChildren();
     extras.replaceChildren();
-    if (group.id.startsWith('07')) extras.append(musicCollection(group.id === '07b'));
-    if (group.id === '01d') {
+
+    const secData = await loadPortfolioSection(secMeta.sectionUrl);
+    const fullGroup = secData.groups.find((g) => g.id === grpMeta.id);
+    activeGroupPhotos = fullGroup?.photos || [];
+
+    if (grpMeta.id === '01d') {
       const feature = element('section', 'misc-video-feature');
       const listing = element('div');
       feature.append(element('h4', '', 'Misc Videos'), listing);
       extras.append(feature);
+      extras.hidden = false;
       mountVideos(listing, 'Misc').catch(() => {
         const fallback = element('a', '', 'Watch the Nebraska Regional Poison Control Center Commercial');
         fallback.href = 'https://www.youtube.com/watch?v=PRAMCjP3NI8';
         listing.replaceChildren(fallback);
       });
+    } else {
+      extras.hidden = true;
     }
-    renderPhotos();
+
+    renderPhotoGrid(activeGroupPhotos, false);
     resultsTitle.focus();
   }
 
-  for (const section of sections.filter(section => section.title !== 'Original Compositions')) {
+  for (const secMeta of sections) {
     const category = element('section', 'archive-section');
     const coverFrame = element('div', 'archive-cover');
-    if (section.spotifyEmbedUrl) {
-      const player = element('iframe');
-      player.src = section.spotifyEmbedUrl;
-      player.title = 'My Driving Silence Album Player and Cover Art';
-      player.width = '100%';
-      player.height = '352';
-      player.loading = 'lazy';
-      player.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-      player.allowFullscreen = true;
-      coverFrame.classList.add('album-player-cover');
-      coverFrame.append(player);
-    } else if (section.cover) {
-      const cover = picture({ src: section.cover, alt: '' }, true);
-      if (section.cover.endsWith('.png')) cover.className = 'logo-cover';
+    if (secMeta.cover) {
+      const cover = picture({ src: secMeta.cover, alt: secMeta.title }, true);
+      if (secMeta.cover.endsWith('.png')) cover.className = 'logo-cover';
       coverFrame.append(cover);
     } else {
       coverFrame.classList.add('artwork-pending');
-      coverFrame.append(element('span', '', section.title));
+      coverFrame.append(element('span', '', secMeta.title));
     }
+
+    const heading = element('h3', '', secMeta.title);
+    const countNote = element('p', 'archive-count', `${secMeta.totalPhotos} Photos`);
     const list = element('ul');
-    for (const group of section.groups) {
+    for (const grpMeta of secMeta.groups) {
       const item = element('li');
-      const control = button('');
+      const ctrl = button('');
       const preview = element('span', 'subgrid-preview');
-      const sample = group.photos[0];
-      const path = Object.hasOwn(group, 'preview') ? group.preview : sample?.thumb || section.cover;
-      if (path) preview.append(picture({ src: path, alt: '' }, true));
+      if (grpMeta.preview) preview.append(picture({ src: grpMeta.preview, alt: '' }, true));
       else {
         preview.classList.add('artwork-pending');
-        preview.append(element('span', '', group.title));
+        preview.append(element('span', '', grpMeta.title));
       }
-      control.append(preview, element('span', '', group.title));
-      control.setAttribute('aria-pressed', 'false');
-      control.addEventListener('click', () => openCollection(group));
-      selection.set(group.id, control);
-      item.append(control);
+      const label = element('span', '', `${grpMeta.title} (${grpMeta.count})`);
+      ctrl.append(preview, label);
+      ctrl.setAttribute('aria-pressed', 'false');
+      ctrl.addEventListener('click', () => { void openCollection(secMeta, grpMeta); });
+      selection.set(grpMeta.id, ctrl);
+      item.append(ctrl);
       list.append(item);
     }
-    category.append(coverFrame, element('h3', '', section.title), list);
+    category.append(coverFrame, heading, countNote, list);
     categories.append(category);
+    sectionCards.push({ filterKey: secMeta.filterKey, node: category });
   }
 
-  search.addEventListener('input', renderPhotos);
+  search.addEventListener('input', renderSearchOrGroup);
   clear.addEventListener('click', () => {
     search.value = '';
-    renderPhotos();
+    clear.hidden = true;
+    renderSearchOrGroup();
     search.focus();
   });
-  back.addEventListener('click', () => selection.get(activeGroup.id).focus());
+  back.addEventListener('click', () => {
+    if (search.value.trim()) {
+      search.value = '';
+      clear.hidden = true;
+    }
+    const targetControl = activeGroup ? selection.get(activeGroup.id) : null;
+    activeGroup = null;
+    activeGroupPhotos = [];
+    for (const [, ctrl] of selection) ctrl.setAttribute('aria-pressed', 'false');
+    renderSearchOrGroup();
+    (targetControl || search).focus();
+  });
+
   container.addEventListener('portfolio-hidden', () => stopVideos(container));
-  container.replaceChildren(categories, results);
+  container.replaceChildren(toolbar, filterBar, categories, results);
 }

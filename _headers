@@ -1,2 +1,25 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 /assets/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/assets/portfolio/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/assets/videos/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/assets/audio/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/assets/docs/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/css/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/js/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
