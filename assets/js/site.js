@@ -1,4 +1,4 @@
-import './dialog.js';
+import { openDetail } from './dialog.js';
 import './resumes.js';
 import { startMediaTabs } from './media-tabs.js';
 import { findPhotoBySrc } from './portfolio.js';
@@ -99,6 +99,17 @@ for (const trigger of document.querySelectorAll('[data-archive-photo]')) {
     } catch {
       location.assign(trigger.href);
     }
+  });
+}
+
+for (const trigger of document.querySelectorAll('[data-tale-open]')) {
+  trigger.addEventListener('click', () => {
+    const id = trigger.dataset.taleOpen;
+    const card = trigger.closest('.tale-card');
+    const tpl = id ? document.getElementById(`tale-${id}`) : null;
+    if (!(tpl instanceof HTMLTemplateElement)) return;
+    const heading = card?.querySelector('h3')?.textContent || 'Tale from the Backline';
+    openDetail(heading, tpl.content.cloneNode(true), trigger, 'media-lightbox');
   });
 }
 

@@ -4,10 +4,10 @@
       "id": "one-sheet",
       "title": "Stagehand & Multi-Department Deck Assist One-Sheet",
       "downloadFilename": "Kevin_Nicol_Stagehand_and_Deck_Technician_OneSheet.pdf",
-      "pdf": "assets/docs/02_Kevin_Nicol_Stagehand_and_Deck_Technician_OneSheet_2026.pdf?v=db0fc7c38066",
+      "pdf": "assets/docs/02_Kevin_Nicol_Stagehand_and_Deck_Technician_OneSheet_2026.pdf?v=e136f2325bd9",
       "pageCount": 1,
-      "sha256": "db0fc7c38066161e9c4d6d7ea0aba2ffdfd3d774d2b73aedd57dbf74a62b509d",
-      "sizeBytes": 318561,
+      "sha256": "e136f2325bd9de25d0d35709782eb43df15554099b58801b4af5ed673048dda5",
+      "sizeBytes": 292282,
       "pages": [
         {
           "src": "assets/docs/previews/one-sheet/page-1.jpg",
@@ -21,10 +21,10 @@
       "id": "condensed-resume",
       "title": "Stagehand & Multi-Department Assist Resume",
       "downloadFilename": "Kevin_Nicol_Stagehand_and_Deck_Assist_Resume_2Page.pdf",
-      "pdf": "assets/docs/03_Kevin_Nicol_Stagecraft_and_AV_Resume_2Page_Condensed_2026.pdf?v=51df5834b708",
+      "pdf": "assets/docs/03_Kevin_Nicol_Stagecraft_and_AV_Resume_2Page_Condensed_2026.pdf?v=09119780eaf9",
       "pageCount": 2,
-      "sha256": "51df5834b708ff0e38f0decb148f647d3b1067c918324e87981a75efcf7e4163",
-      "sizeBytes": 461408,
+      "sha256": "09119780eaf920491c6a5114bf4846abf2f9db1e31471e96af8b2fac677ac9b4",
+      "sizeBytes": 330104,
       "pages": [
         {
           "src": "assets/docs/previews/condensed-resume/page-1.jpg",
@@ -44,10 +44,10 @@
       "id": "master-resume",
       "title": "Stagehand & Multi-Department Assist Master Resume",
       "downloadFilename": "Kevin_Nicol_Stagehand_and_Deck_Assist_Resume_4Page.pdf",
-      "pdf": "assets/docs/04_Kevin_Nicol_Stagecraft_and_AV_Master_Resume_4Page_2026.pdf?v=0a3b038e2089",
+      "pdf": "assets/docs/04_Kevin_Nicol_Stagecraft_and_AV_Master_Resume_4Page_2026.pdf?v=4b6154083ff2",
       "pageCount": 4,
-      "sha256": "0a3b038e20893f6439849cf34931068e026828cdff6a8a5ee50729cd36650ae4",
-      "sizeBytes": 516601,
+      "sha256": "4b6154083ff233adbcc6a9ea1471c05296ea298628b8978f582562179b64c376",
+      "sizeBytes": 471023,
       "pages": [
         {
           "src": "assets/docs/previews/master-resume/page-1.jpg",
@@ -79,10 +79,10 @@
       "id": "hiring-packet",
       "title": "Stagehand & Deck Assistant Hiring Packet",
       "downloadFilename": "TechNicol_Productions_LLC_Stagehand_Hiring_Packet_2026.pdf",
-      "pdf": "assets/docs/05_TechNicol_Productions_LLC_Stagehand_Hiring_Packet_2026.pdf?v=f33b0ca5cfc0",
-      "pageCount": 10,
-      "sha256": "f33b0ca5cfc06dddecce9ec1dd8dabf5450ea9f87433c28f823f21736e37b62c",
-      "sizeBytes": 662808,
+      "pdf": "assets/docs/05_TechNicol_Productions_LLC_Stagehand_Hiring_Packet_2026.pdf?v=43bcc85d8c83",
+      "pageCount": 9,
+      "sha256": "43bcc85d8c83928c991549b09729012faab29e64d6241cffdf193d98136b8263",
+      "sizeBytes": 674516,
       "pages": [
         {
           "src": "assets/docs/previews/hiring-packet/page-1.jpg",
@@ -135,12 +135,6 @@
         {
           "src": "assets/docs/previews/hiring-packet/page-9.jpg",
           "page": 9,
-          "width": 1600,
-          "height": 2071
-        },
-        {
-          "src": "assets/docs/previews/hiring-packet/page-10.jpg",
-          "page": 10,
           "width": 1600,
           "height": 2071
         }
